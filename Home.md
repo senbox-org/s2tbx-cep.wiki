@@ -86,14 +86,16 @@ To persist the shared folder, edit (sudo) the /etc/fstab file and add the follow
 
     //<master>/share                      /home/share            cifs    user=admin,password=abc123.,file_mode=0777,dir_mode=0777,noperm       0  0
 
-## Step 7: Configure SSHD on slave machines
-Start the SSH daemon service:
+## Step 7: Configure SSH access for slave machines
+Ensure that the SSH daemon service is started on the slave machines:
 
     sudo systemctl start sshd
     sudo systemctl enable sshd
-    exit
-    ssh-keygen
-    ssh-copy-id -i ~/.ssh/id_rsa.pub admin@<master>
+
+On the master machine:
+
+    ssh-keygen -t rsa
+    ssh-copy-id -i ~/.ssh/id_rsa.pub admin@<slave1..>
 
 # How to run the executor
 The supported arguments of the executable jar are the following:
